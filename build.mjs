@@ -89,6 +89,12 @@ render(tmp, 192, 'icon-maskable-192.png', B.icon.scale * B.icon.maskableScale);
 
 /* ---------- 5 · service worker version ---------- */
 let sw = fs.readFileSync('sw.js', 'utf8');
+sw = sw.replace(/const CORE = \[([^\]]*)\];/, (m, inner) => {
+  const items = inner.split(',').map((s) => s.trim()).filter(Boolean);
+  const seen = new Set(); const out = [];
+  for (const it of items) { const k = it.replace(/^['"]|['"]$/g, ''); if (seen.has(k)) continue; seen.add(k); out.push(it); }
+  return `const CORE = [${out.join(', ')}];`;
+});
 sw = sw.replace(/const V = '[^']*';/, `const V = '${B.slug}-app-v1';`);
 fs.writeFileSync('sw.js', sw);
 
