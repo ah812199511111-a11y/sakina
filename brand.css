@@ -129,3 +129,6 @@ html[data-ath="2"] .zh-banner,html[data-ath="3"] .zh-banner{color:#10202c!import
 html[data-ath="2"] .zh-banner b,html[data-ath="2"] .zh-banner span,html[data-ath="3"] .zh-banner b,html[data-ath="3"] .zh-banner span{color:#10202c!important}
 html[data-ath="2"] .zh-banner *,html[data-ath="3"] .zh-banner *{color:#10202c!important}
 html[data-ath="2"] .zh-banner i,html[data-ath="3"] .zh-banner i{background:rgba(16,32,44,.10)!important}
+/* a photo tile keeps a filled circle while its webp is still decoding,
+   so the home grid never shows an empty white circle on first open */
+html[data-ath] .zh-ic img{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 78%,#000),color-mix(in srgb,var(--accent) 52%,#000))}
