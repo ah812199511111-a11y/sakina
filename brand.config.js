@@ -13,7 +13,7 @@
     slug: 'sakina',
     /* two lines, exactly as dictated - never reworded */
     dedication: [
-      'صدقة جارية على روح المرحوم',
+      'صدقة جارية على روح المرحوم بإذن ربه',
       'محمود أبو رحاب'
     ],
     description: 'المصحف والأذكار ومواقيت الصلاة',

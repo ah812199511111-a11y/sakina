@@ -95,7 +95,7 @@ sw = sw.replace(/const CORE = \[([^\]]*)\];/, (m, inner) => {
   for (const it of items) { const k = it.replace(/^['"]|['"]$/g, ''); if (seen.has(k)) continue; seen.add(k); out.push(it); }
   return `const CORE = [${out.join(', ')}];`;
 });
-sw = sw.replace(/const V = '[^']*';/, `const V = '${B.slug}-app-v1';`);
+sw = sw.replace(/const V = '[^']*';/, (m) => (/const V = '([^']*)'/.exec(m)[1].indexOf(B.slug + '-app-v') === 0 ? m : `const V = '${B.slug}-app-v1'`));
 fs.writeFileSync('sw.js', sw);
 
 console.log('built', B.name, '| icons ok | manifest ok | title ok | sw', /const V = '([^']*)'/.exec(sw)[1]);
