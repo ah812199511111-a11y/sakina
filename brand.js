@@ -3,7 +3,7 @@
    Everything it needs comes from brand.config.js. */
 (function () {
   var C = window.BRAND || {};
-  var KEY = 'sadaqa-theme';
+  var KEY = 'sakina-theme';
   var NAME = C.name || 'الاسم';
   var LAT = C.latin || 'NAME';
   var DED = C.dedication || [];
