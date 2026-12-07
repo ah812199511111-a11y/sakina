@@ -22,7 +22,8 @@ const tokens = {
   '{{DED}}': DED,
   '{{SPLASH_SUB}}': B.dedication[0],
   '{{NOTE}}': NOTE,
-  '{{ICS_FILE}}': `${B.slug}-prayer-times.ics`
+  '{{ICS_FILE}}': `${B.slug}-prayer-times.ics`,
+  '{{SETTINGS_KEY}}': `${B.slug}.settings.v1`
 };
 for (const [k, v] of Object.entries(tokens)) app = app.split(k).join(v);
 if (/\{\{[A-Z_]+\}\}/.test(app)) throw new Error('unreplaced token left in app.js');
@@ -88,7 +89,7 @@ render(tmp, 192, 'icon-maskable-192.png', B.icon.scale * B.icon.maskableScale);
 
 /* ---------- 5 · service worker version ---------- */
 let sw = fs.readFileSync('sw.js', 'utf8');
-sw = sw.replace(/const V = '[^']*';/, `const V = '${B.slug}-v1';`);
+sw = sw.replace(/const V = '[^']*';/, `const V = '${B.slug}-app-v1';`);
 fs.writeFileSync('sw.js', sw);
 
 console.log('built', B.name, '| icons ok | manifest ok | title ok | sw', /const V = '([^']*)'/.exec(sw)[1]);
